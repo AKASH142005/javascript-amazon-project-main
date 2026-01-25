@@ -1,5 +1,5 @@
 import {cart} from '../data/cart.js';
-
+import {products} from '../data/products.js'
 let productsHTML =''; 
 products.forEach((product) => {
 
@@ -69,7 +69,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) =>{
       }
     });
     const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-    quantity =Number(quantitySelector.value);
+    let quantity =Number(quantitySelector.value);
     if(matchingItem) {
       matchingItem.quantity += quantity;
     }
