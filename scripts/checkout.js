@@ -199,7 +199,6 @@ function handleupdateQuantity(productId,quantityInput){
     renderOrderSummary();
     });
   });
-
 }
 renderOrderSummary();
 
