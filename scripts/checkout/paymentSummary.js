@@ -5,17 +5,18 @@ import {formatCurrency} from '../utils/money.js'
 export function renderPaymentSummary(){
   let productpriceCents = 0;
   let ShippingPriceCents =0;
+  let cartQuantity = 0 ;
   cart.forEach((cartItem) =>{
    const product =getProduct(cartItem.productId);
     productpriceCents += product.priceCents * cartItem.quantity ;
+    cartQuantity += cartItem.quantity ;
+
     console.log(productpriceCents);
 
     const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId) ;
     ShippingPriceCents += deliveryOption.priceCents
       
   });
-  console.log(productpriceCents);
-  console.log(ShippingPriceCents);
   const totalBeforTaxCents = productpriceCents+ShippingPriceCents ;
   const taxCents = totalBeforTaxCents * 0.1 ;
   const totalCents = totalBeforTaxCents + taxCents;
@@ -27,7 +28,7 @@ export function renderPaymentSummary(){
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
+            <div>Items (${cartQuantity}):</div>
             <div class="payment-summary-money">$${formatCurrency(productpriceCents)}</div>
           </div>
 
