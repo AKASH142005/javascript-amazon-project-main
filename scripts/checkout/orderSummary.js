@@ -30,7 +30,9 @@ export function renderOrderSummary(){
   
          const dateString =calculateDeliveryDate(deliveryOption);
      
-        cartSummaryHTML += `<div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
+        cartSummaryHTML += `<div class="cart-item-container 
+        js-cart-item-container
+        js-cart-item-container-${matchingProduct.id}">
                   <div class="delivery-date">
                   Delivery date: ${dateString}
                   </div>
@@ -46,7 +48,7 @@ export function renderOrderSummary(){
                       <div class="product-price">
                         $${(formatCurrency(matchingProduct.priceCents))}
                       </div>
-                      <div class="product-quantity">
+                      <div class="product-quantity js-product-quantity-${matchingProduct.id}">
                         <span>
                           Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${cartItem.quantity}</span>
                         </span>
@@ -60,7 +62,7 @@ export function renderOrderSummary(){
                         <span class="save-quantity-link link-primary js-save-link"
                         data-product-id="${matchingProduct.id}">Save</span>
 
-                        <span class="delete-quantity-link link-primary js-delete-link"
+                        <span class="delete-quantity-link link-primary js-delete-link js-delete-link-${matchingProduct.id}"
                         data-product-id="${matchingProduct.id}">
                           Delete
                         </span>
@@ -113,12 +115,7 @@ export function renderOrderSummary(){
 
             document.querySelector('.js-order-summary').innerHTML =cartSummaryHTML ;
 
-            let cartQuantity = calculateCartQuantity() ;
-            function updateCartQuantity(){
-            cartQuantity = calculateCartQuantity() ;
-            document.querySelector('.js-return-to-home-link').innerHTML =`${cartQuantity} items`;
-            }
-            updateCartQuantity();
+            renderCheckoutHeader();
 
             document.querySelectorAll('.js-delete-link').forEach((link)=>{
               link.addEventListener('click',() =>{
@@ -170,16 +167,18 @@ export function renderOrderSummary(){
                 const quantityLabel =document.querySelector(`.js-quantity-label-${productId}`);
                 quantityLabel.innerHTML = newQuantity ;
 
-                updateCartQuantity();
+                
 
                 const container = document.querySelector(`.js-cart-item-container-${productId}`);
                 container.classList.remove('is-editing-quantity');
+                renderCheckoutHeader();
                 renderPaymentSummary();
               }
               document.querySelectorAll('.js-delivery-option').forEach((element) =>{
                 element.addEventListener('click', () => {
                   const {productId,deliveryOptionId} = element.dataset;
                 updateDeliveryOption(productId,deliveryOptionId);
+                
                 renderOrderSummary();
                 renderPaymentSummary();
                 });

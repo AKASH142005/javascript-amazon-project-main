@@ -1,4 +1,4 @@
-import {cart} from '../../data/cart.js'
+import {cart ,calculateCartQuantity} from '../../data/cart.js'
 
 export function renderCheckoutHeader() {
   let cartQuantity = 0;
@@ -29,4 +29,10 @@ export function renderCheckoutHeader() {
     </div>
 `;
 document.querySelector('.js-checkout-header').innerHTML =checkoutHeaderHTML;
+
+            function updateCartQuantity(){
+            cartQuantity = calculateCartQuantity() ;
+            document.querySelector('.js-return-to-home-link').innerHTML =`${cartQuantity} items`;
+            }
+            updateCartQuantity();
 }
