@@ -27,9 +27,20 @@ describe(' test suite: renderOrderSummary' ,() =>{
              }); 
     loadFromStorage();
     renderOrderSummary();
-  })
+  });
+
+  afterEach(() => {
+    
+    document.querySelector('.js-test-container').innerHTML = ``;
+  });
   it('display the cart' , () =>{
 
+    expect(document.querySelector(`.js-product-name-${productId1}`).innerText).toEqual('Intermediate Size Basketball');
+    expect(document.querySelector(`.js-product-name-${productId2}`).innerText).toEqual('Adults Plain Cotton T-Shirt - 2 Pack');
+
+
+    expect(document.querySelector(`.js-product-price-${productId1}`).innerText).toEqual('$20.95');
+      expect(document.querySelector(`.js-product-price-${productId2}`).innerText).toEqual('$7.99');
     expect(
     document.querySelectorAll('.js-cart-item-container').length).toEqual(2);
 
@@ -38,7 +49,6 @@ describe(' test suite: renderOrderSummary' ,() =>{
    expect(
    document.querySelector(`.js-product-quantity-${productId2}`).innerText).toContain('Quantity: 3');
   
-    document.querySelector('.js-test-container').innerHTML = ``;
    });
 
    it('removes a product ' ,() => {
@@ -57,8 +67,26 @@ describe(' test suite: renderOrderSummary' ,() =>{
     expect((cart.length)).toEqual(1);
 
     expect((cart[0].productId)).toEqual(productId2);
-     document.querySelector('.js-test-container').innerHTML = ``;
-     
+
+   });
+   
+   it('update the delivery option' ,() =>{
+    document.querySelector(`.js-delivery-option-${productId1}-1`).click();
+    
+    expect(
+      document.querySelector(`.js-delivery-option-input-${productId1}-1`).checked
+    ).toEqual(true);
+
+    expect(cart.length).toEqual(2);
+    expect(cart[0].productId).toEqual(productId1);
+    expect(cart[0].deliveryOptionId).toEqual('1');
+    
+     expect(
+      document.querySelector('.js-payment-summary-shipping').innerText)
+     .toEqual('$4.99');
+     expect(
+     document.querySelector('.js-payment-summary-total').innerText
+     ).toEqual('$77.95');
    });
 
   });

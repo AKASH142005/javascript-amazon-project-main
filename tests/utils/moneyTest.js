@@ -9,5 +9,11 @@ describe(' test suite :formatCurrency' , () =>{
   });
   it('round up to the nearest cent', () => {
     expect(formatCurrency(2009.5)).toEqual('20.10');
+  })
+  it('round up to the nearest cent' , () =>{
+    expect(formatCurrency(2000.4)).toEqual('20.00');
+  });
+  it('works with negative number',() =>{
+    expect(formatCurrency('-2000')).toEqual('-20.00');
   });
 });
