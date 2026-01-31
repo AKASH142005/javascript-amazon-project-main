@@ -11,7 +11,7 @@ export function getProduct(ProductId){
 }
 
 
-class Product{
+export class Product{
   id;
   image;
   name;
@@ -39,7 +39,7 @@ class Product{
   }
 }
 
-  class Clothing extends Product{
+ export class Clothing extends Product{
    sizeChartLink;
    
    constructor(productDetials){
@@ -47,9 +47,25 @@ class Product{
      this.sizeChartLink =productDetials.sizeChartLink;
    }
    extraInfoHTML(){
-    return `<a href ="${this.sizeChartLink}" target ="_blank">Size chart </a>`
+    return `<a href ="${this.sizeChartLink}" target ="_blank">Size chart</a>`
    }
 
+  }
+
+  export class Appliance extends Product{
+    instructionsLink;
+    warrantyLink;
+    constructor(productDetials){
+      super(productDetials);
+      this.instructionsLink =productDetials.instructionsLink;
+      this.warrantyLink=productDetials.warrantyLink;
+    }
+
+    extraInfoHTML(){
+      return `<a href ="${this.instructionsLink}" target ="_blank"> InstructionsLink </a>
+      <a href ="${this.warrantyLink}" target ="_blank">WarrantyLink</a>
+      `;
+    }
   }
 /*
   const date = new Date();
@@ -141,7 +157,10 @@ export const products = [{
       "toaster",
       "kitchen",
       "appliances"
-    ]
+    ],
+     type :'appliances',
+    instructionsLink: 'images/appliance-instructions.png',
+    warrantyLink: 'images/appliance-warranty.png'
   },
   {
     id: "3ebe75dc-64d2-4137-8860-1f5a963e534b",
@@ -327,6 +346,10 @@ export const products = [{
       "appliances",
       "kitchen"
     ]
+    ,
+     type :'appliances',
+     instructionsLink: 'images/appliance-instructions.png',
+     warrantyLink: 'images/appliance-warranty.png'
   },
   {
     id: "6b07d4e7-f540-454e-8a1e-363f25dbae7d",
@@ -631,7 +654,10 @@ export const products = [{
       "coffeemakers",
       "kitchen",
       "appliances"
-    ]
+    ],
+     type :'appliances',
+    instructionsLink: 'images/appliance-instructions.png',
+    warrantyLink: 'images/appliance-warranty.png'
   },
   {
     id: "02e3a47e-dd68-467e-9f71-8bf6f723fdae",
@@ -691,7 +717,10 @@ export const products = [{
       "food blenders",
       "kitchen",
       "appliances"
-    ]
+    ],
+     type :'appliances',
+    instructionsLink: 'images/appliance-instructions.png',
+    warrantyLink: 'images/appliance-warranty.png'
   },
   {
     id: "36c64692-677f-4f58-b5ec-0dc2cf109e27",
@@ -762,6 +791,9 @@ export const products = [{
   }].map((productDetials) => {
     if(productDetials.type === 'clothing'){
       return new Clothing(productDetials);
+    }
+    else if(productDetials.type === 'appliances'){
+      return new Appliance(productDetials);
     }
  return new Product(productDetials);
 }
