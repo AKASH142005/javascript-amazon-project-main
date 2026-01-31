@@ -61,7 +61,7 @@ products.forEach((product) => {
 
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML ;
-let cartQuantity = cart.calculateCartQuantity()
+let cartQuantity = cart.calculateCartQuantity();
 
 function updateCartQuantity(){
  cartQuantity = cart.calculateCartQuantity();
@@ -79,11 +79,15 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) =>{
   button.addEventListener('click', () =>{
     const {productId} =button.dataset;
     
-    addToCart(productId);
+    const selectorContainer =document.querySelector(`.js-quantity-selector-${productId}`);
+    let selectorQuantity =Number(selectorContainer.value);
+
+    console.log(selectorQuantity);
+    cart.addToCart(productId , selectorQuantity);
     
     cart.calculateCartQuantity();
-     console.log(document.querySelector('.js-cart-quantity').innerHTML = cartQuantity);
-    console.log(cartQuantity);
+     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+   
     
 
     const addedMessage =document.querySelector(`.js-added-to-cart-${productId}`);
@@ -99,8 +103,6 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) =>{
     },2000);
 
     addedMessageTimeoutId =timeoutId;
-  updateCartQuantity();
-   console.log(cartQuantity);
-    console.log(cart);
+    updateCartQuantity();
   });
 });

@@ -1,9 +1,9 @@
-import {cart ,calculateCartQuantity} from '../../data/cart.js'
+import {cart} from '../../data/cart-class.js'
 
 export function renderCheckoutHeader() {
   let cartQuantity = 0;
 
-  cart.forEach((cartItem) =>{
+  cart.cartItem.forEach((cartItem) =>{
     cartQuantity += cartItem.quantity ;
   });
 
@@ -31,7 +31,7 @@ export function renderCheckoutHeader() {
 document.querySelector('.js-checkout-header').innerHTML =checkoutHeaderHTML;
 
             function updateCartQuantity(){
-            cartQuantity = calculateCartQuantity() ;
+            cartQuantity = cart.calculateCartQuantity() ;
             document.querySelector('.js-return-to-home-link').innerHTML =`${cartQuantity} items`;
             }
             updateCartQuantity();

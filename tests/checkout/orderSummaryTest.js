@@ -1,5 +1,5 @@
 import { renderOrderSummary } from '../../scripts/checkout/orderSummary.js';
-import {loadFromStorage ,cart} from '../../data/cart.js';
+import {cart} from '../../data/cart-class.js';
 
 describe(' test suite: renderOrderSummary' ,() =>{
 
@@ -12,9 +12,7 @@ describe(' test suite: renderOrderSummary' ,() =>{
         <div class ="js-order-summary"></div>
         <div class ="js-payment-summary"></div>
     `;
-   spyOn(localStorage ,'setItem');
-     spyOn(localStorage ,'getItem').and.callFake(() =>{
-                  return JSON.stringify([
+     cart.cartItem =[
             {productId:'15b6fc6f-327a-4ec4-896f-486349e85a3d',
               quantity : 2,
               deliveryOptionId : '1'
@@ -23,9 +21,9 @@ describe(' test suite: renderOrderSummary' ,() =>{
               quantity : 3 ,
               deliveryOptionId : '2'
              }  
-             ]);
-             }); 
-    loadFromStorage();
+             ];
+
+
     renderOrderSummary();
   });
 
@@ -64,9 +62,9 @@ describe(' test suite: renderOrderSummary' ,() =>{
      expect(
     document.querySelector(`.js-cart-item-container-${productId2}`)).not.toEqual(null);
     
-    expect((cart.length)).toEqual(1);
+    expect((cart.cartItem.length)).toEqual(1);
 
-    expect((cart[0].productId)).toEqual(productId2);
+    expect((cart.cartItem[0].productId)).toEqual(productId2);
 
    });
    
@@ -77,9 +75,9 @@ describe(' test suite: renderOrderSummary' ,() =>{
       document.querySelector(`.js-delivery-option-input-${productId1}-1`).checked
     ).toEqual(true);
 
-    expect(cart.length).toEqual(2);
-    expect(cart[0].productId).toEqual(productId1);
-    expect(cart[0].deliveryOptionId).toEqual('1');
+    expect(cart.cartItem.length).toEqual(2);
+    expect(cart.cartItem[0].productId).toEqual(productId1);
+    expect(cart.cartItem[0].deliveryOptionId).toEqual('1');
     
      expect(
       document.querySelector('.js-payment-summary-shipping').innerText)

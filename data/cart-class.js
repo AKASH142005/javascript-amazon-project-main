@@ -24,7 +24,7 @@ cartItem ;
      localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItem));
     }
   
-   addToCart(productId){
+   addToCart(productId ,selectorQuantity){
       let matchingItem;
       
         this.cartItem.forEach((cartItem)=>{
@@ -34,7 +34,7 @@ cartItem ;
         });
         
         if(matchingItem) {
-          matchingItem.quantity += 1;
+          matchingItem.quantity += selectorQuantity;
         }
         else {
           this.cartItem.push({
@@ -57,6 +57,15 @@ cartItem ;
         this.saveToStorage();
       }
       
+      calculateCartQuantity(){
+         let cartQuantity =0;
+      
+          this.cartItem.forEach((cartItem) => {
+            cartQuantity +=cartItem.quantity;
+          });
+          return cartQuantity ;
+      }
+
       updateQuantity(productId ,newQuantity){
           let matchingItem ;
 
@@ -83,14 +92,14 @@ cartItem ;
               return;
             }
               matchingItem.deliveryOptionId=deliveryOptionId;
-              saveToStorage();
+              this.saveToStorage();
           }
 }
 
 
      
 
-export const cart = new Cart('cart-oop');
+export const cart = new Cart('cart');
 const businessCart =new Cart('cart-business');
 
 
