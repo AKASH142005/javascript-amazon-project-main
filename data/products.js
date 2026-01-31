@@ -1,4 +1,6 @@
- export function getProduct(ProductId){
+import { formatCurrency } from '../scripts/utils/money.js';
+
+export function getProduct(ProductId){
   let matchingProduct;
   products.forEach((product) =>{
   if(product.id === ProductId){
@@ -7,9 +9,32 @@
  });
  return matchingProduct ;
 }
+class Product{
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
 
-export const products = [
-  {
+  constructor(productDetials){
+    this.id = productDetials.id;
+    this.image =productDetials.image;
+    this.name =productDetials.name;
+    this.rating =productDetials.rating;
+    this.priceCents =productDetials.priceCents;
+  }
+  
+  getStarUrl() {
+    return `images/ratings/rating-${this.rating.stars * 10}.png`;
+  }
+
+  getPrice() {
+    return `$${formatCurrency(this.priceCents)}`
+  }
+
+}
+
+export const products = [{
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
     name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
@@ -686,5 +711,7 @@ export const products = [
       count :456
     },
     priceCents : 2999
-  }
-];
+  }].map((productDetials) => {
+ return new Product(productDetials);
+}
+);
