@@ -1,5 +1,5 @@
 
-function Cart(){
+function Cart(localStorageKey){
   
 const cart = {
 cartItem :undefined,
