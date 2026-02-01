@@ -1,7 +1,7 @@
  import {renderCheckoutHeader} from './checkout/checkoutHeader.js';
  import {renderOrderSummary} from './checkout/orderSummary.js';
  import { renderPaymentSummary } from './checkout/paymentSummary.js';
- import { loadProducts } from '../data/products.js';
+ import { loadProducts  ,loadProductsFetch} from '../data/products.js';
  import { loadCart } from '../data/cart.js';
  //import '../data/cart-class.js';
  //import '../data/practice-oops.js'
@@ -20,6 +20,22 @@
     renderPaymentSummary();
  });
 */
+
+Promise.all([
+  loadProductsFetch()
+,
+ new Promise((resolve) => {
+    loadCart(() =>{
+      resolve();
+    });
+  })
+]).then((value) =>{
+  console.log(value);
+   renderCheckoutHeader();
+   renderOrderSummary();
+   renderPaymentSummary();
+});
+/*
 Promise.all([
   new Promise((resolve) =>{
   loadProducts(() =>{
@@ -37,6 +53,7 @@ Promise.all([
    renderOrderSummary();
    renderPaymentSummary();
 });
+*/
 
 /*
 new Promise((resolve) =>{

@@ -100,6 +100,31 @@ export class Product{
 
 export let products = [] ;
 
+export function loadProductsFetch(){
+  const promise = fetch('https://supersimplebackend.dev/products').then((response) =>{
+    return response.json();
+  }).then( (productsData) =>{
+    products =productsData.map((productDetials) => {
+    if(productDetials.type === 'clothing'){
+      return new Clothing(productDetials);
+    }
+    else if(productDetials.type === 'appliances'){
+      return new Appliance(productDetials);
+    }
+ return new Product(productDetials);
+ 
+   });
+  console.log('load products');
+
+  });
+return promise ;
+}
+/*
+loadProductsFetch().then(() =>{
+  console.log('next Step');
+});
+*/
+
 export function loadProducts(fun) {
   const xhr = new XMLHttpRequest();
 
