@@ -21,6 +21,26 @@
  });
 */
 
+async function loadPage(){
+
+  await loadProductsFetch();
+
+  const value = await new Promise((resolve) => {
+    loadCart(() =>{
+      resolve('Value3');
+    });
+   });
+
+   renderCheckoutHeader();
+   renderOrderSummary();
+   renderPaymentSummary();
+
+}
+
+loadPage();
+
+
+/*
 Promise.all([
   loadProductsFetch()
 ,
@@ -35,6 +55,7 @@ Promise.all([
    renderOrderSummary();
    renderPaymentSummary();
 });
+*/
 /*
 Promise.all([
   new Promise((resolve) =>{
