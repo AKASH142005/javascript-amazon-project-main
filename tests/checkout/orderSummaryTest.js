@@ -1,10 +1,18 @@
 import { renderOrderSummary } from '../../scripts/checkout/orderSummary.js';
 import {cart} from '../../data/cart-class.js';
+import { loadProducts ,products } from '../../data/products.js';
 
 describe(' test suite: renderOrderSummary' ,() =>{
 
      const productId1 ='15b6fc6f-327a-4ec4-896f-486349e85a3d';
      const productId2 ='83d4ca15-0f35-48f5-b7a3-1ea210004f2e';
+
+     beforeAll((done) =>{
+      loadProducts( () =>{
+          done();
+      });
+      
+     });
 
   beforeEach(() =>{
     document.querySelector('.js-test-container').innerHTML = `
@@ -23,8 +31,7 @@ describe(' test suite: renderOrderSummary' ,() =>{
              }  
              ];
 
-
-    renderOrderSummary();
+      renderOrderSummary();
   });
 
   afterEach(() => {
