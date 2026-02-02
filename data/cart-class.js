@@ -10,7 +10,7 @@ cartItem ;
    }
 
  #loadFromStorage(){
-      this.cartItem =JSON.parse(localStorage.getItem(this.#localStorageKey)) || [
+      this.cartItems =JSON.parse(localStorage.getItem(this.#localStorageKey)) || [
       {productId:'15b6fc6f-327a-4ec4-896f-486349e85a3d',
         quantity : 2,
         deliveryOptionId : '1'
@@ -21,13 +21,13 @@ cartItem ;
       }];
     }
      saveToStorage() {
-     localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItem));
+     localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItems));
     }
   
    addToCart(productId ,selectorQuantity){
       let matchingItem;
       
-        this.cartItem.forEach((cartItem)=>{
+        this.cartItems.forEach((cartItem)=>{
           if (productId === cartItem.productId){
             matchingItem =cartItem ;
           }
@@ -37,7 +37,7 @@ cartItem ;
           matchingItem.quantity += selectorQuantity;
         }
         else {
-          this.cartItem.push({
+          this.cartItems.push({
             productId ,
             quantity : 1 ,
             deliveryOptionId : '3'
@@ -48,19 +48,19 @@ cartItem ;
       
     removeFromCart(productId){
         const newCart =[];
-        this.cartItem.forEach((cartItem) =>{
+        this.cartItems.forEach((cartItem) =>{
           if (cartItem.productId !== productId){
             newCart.push(cartItem);
           }
         });
-        this.cartItem =newCart;
+        this.cartItems =newCart;
         this.saveToStorage();
       }
       
       calculateCartQuantity(){
          let cartQuantity =0;
       
-          this.cartItem.forEach((cartItem) => {
+          this.cartItems.forEach((cartItem) => {
             cartQuantity +=cartItem.quantity;
           });
           return cartQuantity ;
@@ -69,7 +69,7 @@ cartItem ;
       updateQuantity(productId ,newQuantity){
           let matchingItem ;
 
-          this.cartItem.forEach((cartItem) =>{
+          this.cartItems.forEach((cartItem) =>{
             if(cartItem.productId === productId){
               matchingItem = cartItem ;
             }
@@ -82,7 +82,7 @@ cartItem ;
            updateDeliveryOption(productId ,deliveryOptionId){
             let matchingItem;
             
-              this.cartItem.forEach((cartItem)=>{
+              this.cartItems.forEach((cartItem)=>{
                 if (productId === cartItem.productId){
                   matchingItem =cartItem ;
                 }

@@ -118,6 +118,7 @@ export function loadProductsFetch(){
   }).catch( (error) =>{
     console.log('Unexpected error . please try again later');
   });
+  
 return promise ;
 }
 /*
