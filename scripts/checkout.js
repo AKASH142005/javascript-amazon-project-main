@@ -21,16 +21,27 @@
  });
 */
 
+
 async function loadPage(){
 
-  await loadProductsFetch();
+  try{
+      
+      //throw 'error1';
 
-  const value = await new Promise((resolve) => {
+      await loadProductsFetch();
+
+      const value = await new Promise((resolve ,reject) => {
+       // throw 'error2';
     loadCart(() =>{
       resolve('Value3');
+     // reject('error3');
     });
    });
-
+   
+  } catch (error){
+         console.log('Unexpected error .Please try again later');
+  }
+  
    renderCheckoutHeader();
    renderOrderSummary();
    renderPaymentSummary();
