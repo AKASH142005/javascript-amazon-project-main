@@ -17,6 +17,7 @@ export class Product{
   name;
   rating;
   priceCents;
+  keywords;
 
   constructor(productDetials){
     this.id = productDetials.id;
@@ -24,6 +25,7 @@ export class Product{
     this.name =productDetials.name;
     this.rating =productDetials.rating;
     this.priceCents =productDetials.priceCents;
+    this.keywords =productDetials.keywords;
   }
   
   getStarUrl() {
@@ -113,7 +115,7 @@ export function loadProductsFetch(){
     }
       return new Product(productDetials);
    });
-  console.log('load products');
+
 
   }).catch( (error) =>{
     console.log('Unexpected error . please try again later');
@@ -141,7 +143,7 @@ export function loadProducts(fun) {
  return new Product(productDetials);
 
   });
-  console.log('load products');
+
   fun();
   });
   

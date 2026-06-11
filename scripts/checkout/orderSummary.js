@@ -15,7 +15,7 @@ export function renderOrderSummary(){
       cart.cartItems.forEach((cartItem) => {
         const productId =cartItem.productId ;
         const matchingProduct = getProduct(productId);
-        console.log(matchingProduct);
+       
 
         
          

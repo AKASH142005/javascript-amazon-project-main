@@ -10,3 +10,14 @@ export function addOrder(order){
 function saveToStorage(){
   localStorage.setItem('orders' ,JSON.stringify(orders));
 }
+
+export function getOrder(orderId){
+  let matchingItem;
+
+  orders.forEach(order => {
+    if(orderId == order.id){
+      matchingItem =order;
+    }
+  });
+  return matchingItem;
+}

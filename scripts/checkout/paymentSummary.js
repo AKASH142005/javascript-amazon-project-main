@@ -1,4 +1,4 @@
-import {cart} from '../../data/cart-class.js'
+import {cart } from '../../data/cart-class.js'
 import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOptions.js';
 import {formatCurrency} from '../utils/money.js'
@@ -12,7 +12,7 @@ export function renderPaymentSummary(){
     productpriceCents += product.priceCents * cartItem.quantity ;
     cartQuantity += cartItem.quantity ;
 
-    console.log(productpriceCents);
+
 
     const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId) ;
     ShippingPriceCents += deliveryOption.priceCents
@@ -74,9 +74,11 @@ export function renderPaymentSummary(){
 
         const order = await response.json();
         addOrder(order);
-      } catch (error) {
+        
+        } catch (error) {
           console.log('unexpected error , try again later');
-      }
+        }
+       cart.resetCart();
       window.location.href ='orders.html';
     });
   }

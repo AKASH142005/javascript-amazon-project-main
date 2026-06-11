@@ -5,8 +5,32 @@ import { formatCurrency } from './utils/money.js';
 loadProducts(renderProductGrid);
 function renderProductGrid(){
     let productsHTML =''; 
-    products.forEach((product) => {
 
+
+      const url = new URL(window.location.href);
+      const search = url.searchParams.get('search');
+
+      let filteredProducts =products;
+
+      if(search) {
+        filteredProducts = products.filter((product) =>{
+          let matchingKeywords = false ;
+           let name = product.name.toLowerCase();
+          let lowerSearch =search.toLowerCase();
+
+          product.keywords.forEach((keyword)=>{
+            if(keyword.toLowerCase().includes(lowerSearch)){
+              matchingKeywords= true ;
+            }
+          });
+             
+         
+             
+          return matchingKeywords || name.includes(lowerSearch);
+        });
+      }
+
+filteredProducts.forEach((product) =>{
       productsHTML +=
       `<div class="product-container">
               <div class="product-image-container">
@@ -108,5 +132,18 @@ function renderProductGrid(){
         addedMessageTimeoutId =timeoutId;
         updateCartQuantity();
       });
+    });
+
+    document.querySelector('.js-search-button').addEventListener('click' ,() =>{
+      const search =document.querySelector('.js-search-bar').value;
+      window.location.href =`amazon.html?search=${search}`;
+    });
+     document.querySelector('.js-search-bar').addEventListener('keydown' , (event) =>{
+      if(event.key === 'Enter'){
+
+      const search =document.querySelector('.js-search-bar').value;
+
+      window.location.href =`amazon.html?search=${search}`;
+      }
     });
 }
